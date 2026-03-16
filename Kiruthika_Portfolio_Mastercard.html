@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiruthika Venkatesan — Technical Product Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mc-red: #eb001b;
+  --mc-orange: #f79e1b;
+  --mc-dark: #0a0a0a;
+  --mc-surface: #111118;
+  --mc-card: #16161e;
+  --mc-border: rgba(255,255,255,0.06);
+  --mc-muted: rgba(255,255,255,0.38);
+  --mc-text: rgba(255,255,255,0.88);
+  --mc-subtle: rgba(255,255,255,0.55);
+  --mc-overlap: #c74a10;
+  --mc-glow-r: rgba(235,0,27,0.18);
+  --mc-glow-o: rgba(247,158,27,0.18);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--mc-dark);
+  color: var(--mc-text);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ── GRID BACKGROUND ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem 4rem;
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--mc-border);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+
+
+.nav-name {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--mc-subtle);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mc-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--mc-text); }
+
+.nav-cta {
+  background: var(--mc-red);
+  color: white !important;
+  padding: 0.4rem 1rem;
+}
+.nav-cta:hover { background: #cc0018 !important; color: white !important; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 8rem 4rem 5rem;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Dual-circle background motif */
+#hero::before, #hero::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+#hero::before {
+  width: 520px; height: 520px;
+  right: 8%; top: 50%;
+  transform: translateY(-50%);
+  background: radial-gradient(circle, var(--mc-glow-r) 0%, transparent 70%);
+  border: 1px solid rgba(235,0,27,0.12);
+}
+#hero::after {
+  width: 520px; height: 520px;
+  right: 22%; top: 50%;
+  transform: translateY(-50%);
+  background: radial-gradient(circle, var(--mc-glow-o) 0%, transparent 70%);
+  border: 1px solid rgba(247,158,27,0.1);
+}
+
+.hero-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mc-orange);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.hero-eyebrow::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, rgba(247,158,27,0.4), transparent);
+  max-width: 160px;
+}
+
+.hero-title {
+  font-size: clamp(3.2rem, 7vw, 6rem);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+  max-width: 14ch;
+}
+
+.hero-title .grad {
+  background: linear-gradient(135deg, #ffffff 0%, rgba(255,255,255,0.55) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-title .accent {
+  background: linear-gradient(135deg, var(--mc-red) 0%, var(--mc-orange) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 1.05rem;
+  color: var(--mc-subtle);
+  max-width: 48ch;
+  margin-bottom: 3rem;
+  line-height: 1.75;
+}
+
+.hero-sub strong {
+  color: var(--mc-text);
+  font-weight: 500;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.hero-stat {}
+
+.hero-stat-num {
+  font-size: 2.4rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--mc-red), var(--mc-orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.hero-stat-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mc-muted);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.85rem 1.8rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.btn-red {
+  background: linear-gradient(135deg, var(--mc-red), #c7001a);
+  color: white;
+}
+.btn-red:hover { opacity: 0.88; transform: translateY(-1px); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--mc-muted);
+  border: 1px solid var(--mc-border);
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,0.2); color: var(--mc-text); }
+
+/* ── SECTION COMMONS ── */
+section { position: relative; z-index: 1; }
+
+.section-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 6rem 4rem;
+}
+
+.s-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--mc-orange);
+  margin-bottom: 1rem;
+}
+
+.s-title {
+  font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 3.5rem;
+  color: var(--mc-text);
+}
+
+/* ── ABOUT ── */
+#about {
+  border-top: 1px solid var(--mc-border);
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.about-copy p {
+  font-size: 1rem;
+  color: var(--mc-subtle);
+  margin-bottom: 1.4rem;
+  line-height: 1.85;
+}
+
+.about-copy p strong {
+  color: var(--mc-text);
+  font-weight: 500;
+}
+
+.about-copy .highlight-box {
+  border-left: 2px solid var(--mc-red);
+  padding: 1rem 1.5rem;
+  background: rgba(235,0,27,0.04);
+  margin: 2rem 0;
+  font-size: 0.95rem;
+  color: var(--mc-subtle);
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.about-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--mc-border);
+}
+
+.metric-box {
+  background: var(--mc-card);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: background 0.25s;
+}
+
+.metric-box:hover {
+  background: rgba(235,0,27,0.07);
+}
+
+.metric-box-num {
+  font-size: 2rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--mc-red), var(--mc-orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+.metric-box-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mc-muted);
+}
+
+/* ── EXPERIENCE ── */
+#experience {
+  background: var(--mc-surface);
+  border-top: 1px solid var(--mc-border);
+  border-bottom: 1px solid var(--mc-border);
+}
+
+.exp-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.exp-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 3rem;
+  padding: 2.75rem 0;
+  border-bottom: 1px solid var(--mc-border);
+  position: relative;
+}
+
+.exp-row::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0; top: auto;
+  height: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--mc-red), var(--mc-orange));
+  transition: height 0.4s ease;
+}
+
+.exp-row:hover::after {
+  top: 0; bottom: auto;
+  height: 100%;
+}
+
+.exp-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.15rem;
+}
+
+.exp-period {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--mc-orange);
+}
+
+.exp-org {
+  font-size: 0.82rem;
+  color: var(--mc-muted);
+  font-weight: 300;
+}
+
+.exp-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mc-red);
+  border: 1px solid rgba(235,0,27,0.3);
+  padding: 0.2rem 0.55rem;
+  width: fit-content;
+  margin-top: 0.25rem;
+}
+
+.exp-body {}
+
+.exp-role {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--mc-text);
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+
+.exp-blurb {
+  font-size: 0.9rem;
+  color: var(--mc-muted);
+  line-height: 1.75;
+  margin-bottom: 1.25rem;
+}
+
+.exp-wins {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+}
+
+.exp-win {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  font-size: 0.85rem;
+  color: var(--mc-subtle);
+  line-height: 1.55;
+}
+
+.exp-win-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--mc-red), var(--mc-orange));
+  flex-shrink: 0;
+  margin-top: 0.45rem;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.chip {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mc-muted);
+  border: 1px solid var(--mc-border);
+  padding: 0.2rem 0.55rem;
+  transition: all 0.2s;
+}
+
+.chip:hover {
+  border-color: rgba(247,158,27,0.35);
+  color: var(--mc-orange);
+}
+
+/* ── PROJECTS ── */
+#projects {
+  border-top: 1px solid var(--mc-border);
+}
+
+.proj-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--mc-border);
+}
+
+.proj-card {
+  background: var(--mc-card);
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+
+.proj-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--mc-red), var(--mc-orange));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.proj-card:hover::before { transform: scaleX(1); }
+.proj-card:hover { background: rgba(235,0,27,0.04); }
+
+.proj-index {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  color: var(--mc-muted);
+  margin-bottom: 1.5rem;
+}
+
+.proj-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--mc-text);
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+
+.proj-desc {
+  font-size: 0.86rem;
+  color: var(--mc-muted);
+  line-height: 1.75;
+  margin-bottom: 1.75rem;
+  flex: 1;
+}
+
+.proj-kpis {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--mc-border);
+}
+
+.proj-kpi {}
+
+.proj-kpi-val {
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--mc-red), var(--mc-orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 0.2rem;
+}
+
+.proj-kpi-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mc-muted);
+}
+
+/* ── SKILLS ── */
+#skills {
+  background: var(--mc-surface);
+  border-top: 1px solid var(--mc-border);
+}
+
+.skills-layout {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.5rem;
+}
+
+.skill-group {}
+
+.skill-group-head {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mc-orange);
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(247,158,27,0.18);
+  margin-bottom: 1rem;
+}
+
+.skill-entry {
+  font-size: 0.875rem;
+  color: var(--mc-muted);
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--mc-border);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: color 0.2s;
+  cursor: default;
+}
+
+.skill-entry::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--mc-red);
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.skill-entry:hover {
+  color: var(--mc-text);
+}
+
+.skill-entry:hover::before { opacity: 1; }
+
+/* ── EDUCATION ── */
+#education {
+  border-top: 1px solid var(--mc-border);
+}
+
+.edu-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--mc-border);
+  margin-bottom: 1px;
+}
+
+.edu-card {
+  background: var(--mc-card);
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.edu-inst {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mc-orange);
+}
+
+.edu-deg {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--mc-text);
+  line-height: 1.25;
+}
+
+.edu-yr {
+  font-size: 0.85rem;
+  color: var(--mc-muted);
+}
+
+.certs-panel {
+  background: var(--mc-card);
+  padding: 2.5rem;
+  border-top: 1px solid var(--mc-border);
+}
+
+.certs-head {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mc-orange);
+  margin-bottom: 1.25rem;
+}
+
+.cert-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cert-badge {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: var(--mc-muted);
+  border: 1px solid var(--mc-border);
+  padding: 0.35rem 0.8rem;
+  transition: all 0.2s;
+}
+
+.cert-badge:hover {
+  border-color: rgba(247,158,27,0.3);
+  color: var(--mc-orange);
+}
+
+/* ── CONTACT ── */
+#contact {
+  border-top: 2px solid transparent;
+  border-image: linear-gradient(90deg, var(--mc-red), var(--mc-orange)) 1;
+  background: var(--mc-surface);
+  text-align: center;
+}
+
+.contact-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.contact-headline {
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.contact-headline .c-grad {
+  background: linear-gradient(135deg, var(--mc-red) 0%, var(--mc-orange) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.contact-sub {
+  font-size: 0.95rem;
+  color: var(--mc-muted);
+  max-width: 38ch;
+  line-height: 1.7;
+}
+
+.contact-btns {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.contact-info {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: var(--mc-muted);
+  text-transform: uppercase;
+  margin-top: 1rem;
+}
+
+/* ── ANIMATIONS ── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes pulse-ring {
+  0% { transform: translateY(-50%) scale(1); opacity: 0.15; }
+  50% { transform: translateY(-50%) scale(1.04); opacity: 0.22; }
+  100% { transform: translateY(-50%) scale(1); opacity: 0.15; }
+}
+
+#hero::before { animation: pulse-ring 5s ease-in-out infinite; }
+#hero::after  { animation: pulse-ring 5s ease-in-out 1.5s infinite; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .section-wrap { padding: 4rem 1.5rem; }
+  #hero { padding: 7rem 1.5rem 4rem; }
+  .about-layout { grid-template-columns: 1fr; gap: 3rem; }
+  .exp-row { grid-template-columns: 1fr; gap: 1rem; }
+  .proj-grid { grid-template-columns: 1fr; }
+  .skills-layout { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .edu-row { grid-template-columns: 1fr; }
+  .hero-stats { gap: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-name">Kiruthika Venkatesan</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div style="position:relative;z-index:1;max-width:1120px;margin:0 auto;width:100%">
+    <div class="hero-eyebrow fade-in">Technical Product Manager · O'Fallon, MO</div>
+    <h1 class="hero-title fade-in">
+      <span class="grad">Building the</span><br>
+      <span class="accent">future of payments</span><br>
+      <span class="grad">— one flow at a time.</span>
+    </h1>
+    <p class="hero-sub fade-in">
+      I build and deliver <strong>end-to-end authorization transaction flows, payment API integrations, and cloud-native distributed systems</strong> — bridging engineering squads and stakeholders to maximize backlog value at scale.
+    </p>
+    <div class="hero-stats fade-in">
+      <div class="hero-stat">
+        <div class="hero-stat-num">5+</div>
+        <div class="hero-stat-label">Years PM Experience</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">38%</div>
+        <div class="hero-stat-label">Auth Reliability Gain</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">45%</div>
+        <div class="hero-stat-label">Defect Reduction</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">8</div>
+        <div class="hero-stat-label">Major Releases Shipped</div>
+      </div>
+    </div>
+    <div class="hero-actions fade-in">
+      <a href="#projects" class="btn btn-red">View Projects →</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="s-label fade-in">01 · About</div>
+    <div class="about-layout">
+      <div class="about-copy fade-in">
+        <p>I'm a <strong>Technical Product Manager</strong> with 5+ years delivering products at the intersection of payments infrastructure and engineering. Currently pursuing my <strong>M.S. in Information Technology at the University of Denver</strong>.</p>
+        <p>My work spans <strong>authorization processing, microservice architecture, CI/CD delivery, and real-time performance data analysis</strong>. I define entrance/exit criteria, drive squad elaboration, and build BizOps playbooks that keep release quality high at velocity.</p>
+        <div class="highlight-box">
+          "I communicate effectively about cloud technologies — IaaS, PaaS, serverless — and translate those decisions into clear, executable product requirements that maximize team backlog value."
+        </div>
+        <p>Previous platforms: <strong>FINRA, Cognizant</strong>. Tools: AWS Lambda, GCP, REST APIs, JIRA, GitLab CI/CD, distributed systems at scale. Committed to building products that are <strong>secure, simple, smart and accessible</strong> — the same values that power every Mastercard transaction.</p>
+      </div>
+      <div>
+        <div class="about-metrics fade-in">
+          <div class="metric-box">
+            <div class="metric-box-num">95%</div>
+            <div class="metric-box-label">On-time Milestone Rate</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-box-num">42%</div>
+            <div class="metric-box-label">Platform Scalability ↑</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-box-num">35%</div>
+            <div class="metric-box-label">Deploy Cycle ↓</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-box-num">40%</div>
+            <div class="metric-box-label">Dependency Delays ↓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-wrap">
+    <div class="s-label fade-in">02 · Experience</div>
+    <h2 class="s-title fade-in">Where I've built</h2>
+    <div class="exp-timeline">
+
+      <!-- FINRA -->
+      <div class="exp-row fade-in">
+        <div class="exp-side">
+          <span class="exp-period">May – Sep 2025</span>
+          <span class="exp-org">FINRA, USA</span>
+          <span class="exp-type">Internship</span>
+        </div>
+        <div class="exp-body">
+          <div class="exp-role">Technical Product Manager Intern — Payments &amp; Authorization Platform</div>
+          <p class="exp-blurb">Managed end-to-end transaction flows for a high-volume authorization processing platform. Defined entrance/exit criteria, drove squad elaboration, communicated cloud technology decisions, and built BizOps playbook documentation for release and support.</p>
+          <div class="exp-wins">
+            <div class="exp-win"><span class="exp-win-dot"></span>Improved authorization flow reliability by 38% and reduced transaction defect escape rate by 40%</div>
+            <div class="exp-win"><span class="exp-win-dot"></span>Communicated IaaS, PaaS, and serverless decisions to engineering squads — improved platform scalability by 42%</div>
+            <div class="exp-win"><span class="exp-win-dot"></span>Built real-time transaction monitoring dashboards; reduced post-release incidents by 45%</div>
+            <div class="exp-win"><span class="exp-win-dot"></span>Defined and documented BizOps playbook for CI/CD release and support — reduced deployment cycle time by 30%</div>
+            <div class="exp-win"><span class="exp-win-dot"></span>Utilized data to surface enhancement opportunities — improved roadmap prioritization accuracy by 35%</div>
+          </div>
+          <div class="chip-row">
+            <span class="chip">Authorization Flows</span>
+            <span class="chip">IaaS / PaaS / Serverless</span>
+            <span class="chip">Microservices</span>
+            <span class="chip">CI/CD</span>
+            <span class="chip">BizOps Playbooks</span>
+            <span class="chip">Logging &amp; Monitoring</span>
+            <span class="chip">Entrance/Exit Criteria</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cognizant Sr -->
+      <div class="exp-row fade-in">
+        <div class="exp-side">
+          <span class="exp-period">Jul 2021 – Aug 2024</span>
+          <span class="exp-org">Cognizant Technology Solutions</span>
+        </div>
+        <div class="exp-body">
+          <div class="exp-role">Senior Technical Product Manager — Distributed Systems &amp; API Platform</div>
+          <p class="exp-blurb">Led end-to-end product integration and transaction flows for enterprise payments and digital commerce platforms. Defined API design standards, documented integration strategies, and coordinated with development squads across microservice and distributed systems architecture.</p>
+          <div class="exp-wins">
+            <div class="exp-win"><span class="exp-win-dot"></span>Improved integration reliability by 35% and reduced cross-team dependency delays by 40%</div>
+            <div class="exp-win"><span class="exp-win-dot"></span>Drove elaboration sessions for cloud-native (AWS, GCP) payment platform features; reduced requirement rework by 42%</div>
+            <div class="exp-win"><span class="exp-win-dot"></span>Applied CI/CD practices; reduced deployment cycle time by 35% and improved release quality metrics by 30%</div>
+            <div class="exp-win"><span class="exp-win-dot"></span>Delivered 8 major software releases on time; utilized logging to verify releases and surface product enhancements</div>
+          </div>
+          <div class="chip-row">
+            <span class="chip">AWS / GCP</span>
+            <span class="chip">REST APIs</span>
+            <span class="chip">Distributed Systems</span>
+            <span class="chip">Payment Platforms</span>
+            <span class="chip">Release Management</span>
+            <span class="chip">Agile Squads</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cognizant Jr -->
+      <div class="exp-row fade-in">
+        <div class="exp-side">
+          <span class="exp-period">Jul 2020 – Jul 2021</span>
+          <span class="exp-org">Cognizant Technology Solutions</span>
+        </div>
+        <div class="exp-body">
+          <div class="exp-role">Software Developer &amp; Integration Engineer</div>
+          <p class="exp-blurb">Built REST API integrations and microservice components for payment and data processing platforms with hands-on experience in distributed systems, API design, and CI/CD pipeline automation.</p>
+          <div class="exp-wins">
+            <div class="exp-win"><span class="exp-win-dot"></span>Improved system scalability by 25% and reduced integration defects by 30%</div>
+            <div class="exp-win"><span class="exp-win-dot"></span>Delivered hands-on microservice and REST API components for payment platforms</div>
+          </div>
+          <div class="chip-row">
+            <span class="chip">REST APIs</span>
+            <span class="chip">Microservices</span>
+            <span class="chip">CI/CD Pipelines</span>
+            <span class="chip">Integration Engineering</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-wrap">
+    <div class="s-label fade-in">03 · Projects</div>
+    <h2 class="s-title fade-in">What I've shipped</h2>
+    <div class="proj-grid">
+
+      <div class="proj-card fade-in">
+        <div class="proj-index">PROJECT / 001</div>
+        <div class="proj-name">Authorization &amp; Transaction Flow Platform</div>
+        <p class="proj-desc">End-to-end Technical PM ownership of a high-volume authorization platform — defining entrance/exit criteria for payment processing stages, driving squad elaboration sessions, managing API integration strategies across microservices and distributed systems, and utilizing logging and performance data to verify releases and build BizOps playbooks.</p>
+        <div class="proj-kpis">
+          <div class="proj-kpi">
+            <div class="proj-kpi-val">38%</div>
+            <div class="proj-kpi-label">Auth Reliability</div>
+          </div>
+          <div class="proj-kpi">
+            <div class="proj-kpi-val">45%</div>
+            <div class="proj-kpi-label">Defects ↓</div>
+          </div>
+          <div class="proj-kpi">
+            <div class="proj-kpi-val">30%</div>
+            <div class="proj-kpi-label">Faster Release</div>
+          </div>
+        </div>
+        <div class="chip-row">
+          <span class="chip">Authorization</span>
+          <span class="chip">BizOps</span>
+          <span class="chip">CI/CD</span>
+          <span class="chip">Logging</span>
+        </div>
+      </div>
+
+      <div class="proj-card fade-in">
+        <div class="proj-index">PROJECT / 002</div>
+        <div class="proj-name">Cloud-Native Payments Platform Modernization</div>
+        <p class="proj-desc">Led cloud-native payments platform modernization — communicating IaaS, PaaS, and serverless (AWS Lambda) decisions to technical and non-technical stakeholders, defining scalable API design and microservice architecture for distributed payment processing, implementing CI/CD release methodologies, and validating improvements through performance data and logging analysis.</p>
+        <div class="proj-kpis">
+          <div class="proj-kpi">
+            <div class="proj-kpi-val">42%</div>
+            <div class="proj-kpi-label">Scalability</div>
+          </div>
+          <div class="proj-kpi">
+            <div class="proj-kpi-val">35%</div>
+            <div class="proj-kpi-label">Deploy Time ↓</div>
+          </div>
+          <div class="proj-kpi">
+            <div class="proj-kpi-val">38%</div>
+            <div class="proj-kpi-label">Release Quality</div>
+          </div>
+        </div>
+        <div class="chip-row">
+          <span class="chip">AWS Lambda</span>
+          <span class="chip">Serverless</span>
+          <span class="chip">API Design</span>
+          <span class="chip">Microservices</span>
+        </div>
+      </div>
+
+      <div class="proj-card fade-in">
+        <div class="proj-index">PROJECT / 003</div>
+        <div class="proj-name">Transaction Performance Dashboard &amp; Business Cases</div>
+        <p class="proj-desc">Built real-time transaction monitoring and performance visibility programs — utilizing logging data to identify latency bottlenecks and transaction anomalies in payment processing flows, tracking throughput metrics, and developing data-driven business cases for platform feature investments that improved product roadmap accuracy and surface-level enhancement discovery.</p>
+        <div class="proj-kpis">
+          <div class="proj-kpi">
+            <div class="proj-kpi-val">42%</div>
+            <div class="proj-kpi-label">Visibility Gain</div>
+          </div>
+          <div class="proj-kpi">
+            <div class="proj-kpi-val">35%</div>
+            <div class="proj-kpi-label">Integration Errors ↓</div>
+          </div>
+          <div class="proj-kpi">
+            <div class="proj-kpi-val">40%</div>
+            <div class="proj-kpi-label">Roadmap Accuracy</div>
+          </div>
+        </div>
+        <div class="chip-row">
+          <span class="chip">Performance Data</span>
+          <span class="chip">Logging</span>
+          <span class="chip">Business Cases</span>
+          <span class="chip">SQL</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-wrap">
+    <div class="s-label fade-in">04 · Skills</div>
+    <h2 class="s-title fade-in">Technical toolkit</h2>
+    <div class="skills-layout">
+      <div class="skill-group fade-in">
+        <div class="skill-group-head">Payments &amp; Platform</div>
+        <div class="skill-entry">Authorization Flows</div>
+        <div class="skill-entry">Transaction Processing</div>
+        <div class="skill-entry">API Design</div>
+        <div class="skill-entry">Entrance/Exit Criteria</div>
+        <div class="skill-entry">BizOps Playbooks</div>
+        <div class="skill-entry">Integration Strategies</div>
+      </div>
+      <div class="skill-group fade-in">
+        <div class="skill-group-head">Cloud &amp; Architecture</div>
+        <div class="skill-entry">IaaS / PaaS / Serverless</div>
+        <div class="skill-entry">AWS Lambda / GCP</div>
+        <div class="skill-entry">Microservice Design</div>
+        <div class="skill-entry">Distributed Systems</div>
+        <div class="skill-entry">REST / SOAP APIs</div>
+        <div class="skill-entry">Scalable Platform Design</div>
+      </div>
+      <div class="skill-group fade-in">
+        <div class="skill-group-head">Data &amp; Performance</div>
+        <div class="skill-entry">Logging &amp; Monitoring</div>
+        <div class="skill-entry">Performance Data Analysis</div>
+        <div class="skill-entry">Release Verification</div>
+        <div class="skill-entry">Business Cases</div>
+        <div class="skill-entry">SQL</div>
+        <div class="skill-entry">Data-Driven Roadmap</div>
+      </div>
+      <div class="skill-group fade-in">
+        <div class="skill-group-head">Delivery &amp; Tools</div>
+        <div class="skill-entry">Agile Squads</div>
+        <div class="skill-entry">Backlog Management</div>
+        <div class="skill-entry">CI/CD Pipelines</div>
+        <div class="skill-entry">JIRA / Confluence</div>
+        <div class="skill-entry">GitLab</div>
+        <div class="skill-entry">Release Methodologies</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-wrap">
+    <div class="s-label fade-in">05 · Education &amp; Certifications</div>
+    <div class="edu-row fade-in">
+      <div class="edu-card">
+        <div class="edu-inst">University of Denver</div>
+        <div class="edu-deg">M.S. Information Technology</div>
+        <div class="edu-yr">Aug 2024 – May 2026</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-inst">Anna University</div>
+        <div class="edu-deg">B.E. Computer Science Engineering</div>
+        <div class="edu-yr">Aug 2017 – May 2021</div>
+      </div>
+    </div>
+    <div class="certs-panel fade-in">
+      <div class="certs-head">Certifications</div>
+      <div class="cert-list">
+        <span class="cert-badge">Salesforce Admin ADM 201</span>
+        <span class="cert-badge">Salesforce Platform App Builder</span>
+        <span class="cert-badge">Salesforce JavaScript Developer I</span>
+        <span class="cert-badge">Salesforce AI Associate</span>
+        <span class="cert-badge">GitLab CI/CD Certified</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-wrap">
+    <div class="contact-wrap">
+      <h2 class="contact-headline fade-in">
+        Ready to power the<br>
+        <span class="c-grad">next transaction.</span>
+      </h2>
+      <p class="contact-sub fade-in">
+        Open to technical product management opportunities in payments, authorization, and distributed systems. Let's connect.
+      </p>
+      <div class="contact-btns fade-in">
+        <a href="mailto:kiruthikavenkat2704@gmail.com" class="btn btn-red">✉ Email Me</a>
+        <a href="tel:7208135590" class="btn btn-ghost">✆ 720-813-5590</a>
+      </div>
+      <div class="contact-info fade-in">O'Fallon, MO · Open to Remote · kiruthikavenkat2704@gmail.com</div>
+    </div>
+  </div>
+</section>
+
+<script>
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('show');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
